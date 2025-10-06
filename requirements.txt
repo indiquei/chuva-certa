@@ -1,0 +1,87 @@
+# ChuvaCerta - Python Dependencies
+
+# ========================================
+# Core Data Processing
+# ========================================
+numpy>=1.24.0,<2.0.0
+pandas>=2.0.0,<3.0.0
+xarray>=2023.1.0
+rioxarray>=0.14.0
+netCDF4>=1.6.0
+h5py>=3.8.0
+
+# ========================================
+# Geospatial & Raster Processing
+# ========================================
+rasterio>=1.3.0
+pyproj>=3.5.0
+shapely>=2.0.0
+geopandas>=0.13.0
+fiona>=1.9.0
+
+# ========================================
+# NASA Data Access
+# ========================================
+requests>=2.31.0
+aiohttp>=3.8.0
+urllib3>=2.0.0
+pydap>=3.4.0  # OPeNDAP support
+
+# ========================================
+# Machine Learning & Statistics
+# ========================================
+scikit-learn>=1.3.0
+scipy>=1.11.0
+joblib>=1.3.0
+
+# ========================================
+# API Backend (FastAPI)
+# ========================================
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.4.0
+pydantic-settings>=2.0.0
+python-multipart>=0.0.6
+
+# ========================================
+# COG Tile Server
+# ========================================
+titiler.core>=0.15.0
+rio-cogeo>=5.0.0
+matplotlib>=3.7.0  # For colormaps
+
+# ========================================
+# Task Scheduling & Async
+# ========================================
+apscheduler>=3.10.0
+asyncio>=3.4.3
+
+# ========================================
+# Configuration & Environment
+# ========================================
+python-dotenv>=1.0.0
+pyyaml>=6.0.0
+
+# ========================================
+# Logging & Monitoring
+# ========================================
+loguru>=0.7.0
+sentry-sdk[fastapi]>=1.38.0  # Optional error tracking
+
+# ========================================
+# Development & Testing
+# ========================================
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+httpx>=0.25.0  # For FastAPI testing
+black>=23.10.0  # Code formatting
+flake8>=6.1.0  # Linting
+mypy>=1.6.0  # Type checking
+
+# ========================================
+# Utilities
+# ========================================
+python-dateutil>=2.8.2
+tqdm>=4.66.0  # Progress bars
+click>=8.1.0  # CLI utilities

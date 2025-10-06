@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChuvaCerta - Previsão de Chuva Hiperlocal</title>
+
+    <!-- MapLibre GL JS -->
+    <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+    <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <meta name="description" content="Previsão de chuva hiperlocal para São José do Rio Preto - NASA Space Apps 2024">
+    <meta name="keywords" content="chuva, previsão, nowcast, São José do Rio Preto, NASA">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>🌧️ ChuvaCerta</h1>
+            <p class="subtitle">Previsão de Chuva Hiperlocal - São José do Rio Preto</p>
+        </div>
+        <div class="header-actions">
+            <button id="refresh-btn" class="btn btn-primary" title="Atualizar dados">
+                <span>🔄</span> Atualizar
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Timeline Control -->
+            <div class="panel">
+                <h3>⏱️ Linha do Tempo</h3>
+                <div class="timeline-control">
+                    <label for="lead-time-slider">Previsão:</label>
+                    <input
+                        type="range"
+                        id="lead-time-slider"
+                        min="0"
+                        max="6"
+                        step="2"
+                        value="0"
+                        class="slider"
+                    >
+                    <div class="timeline-labels">
+                        <span>Agora</span>
+                        <span>+2h</span>
+                        <span>+4h</span>
+                        <span>+6h</span>
+                    </div>
+                    <div class="current-time">
+                        <strong id="selected-time">Agora (0h)</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="panel">
+                <h3>📊 Legenda</h3>
+
+                <div class="legend-section">
+                    <h4>Probabilidade de Chuva (PoP)</h4>
+                    <div class="legend-gradient">
+                        <div class="gradient-bar"></div>
+                        <div class="gradient-labels">
+                            <span>0%</span>
+                            <span>25%</span>
+                            <span>50%</span>
+                            <span>75%</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="legend-section">
+                    <h4>Nível de Impacto</h4>
+                    <div class="impact-levels">
+                        <div class="impact-item">
+                            <span class="impact-color light"></span>
+                            <span>Leve (&lt;2.5 mm/h)</span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-color moderate"></span>
+                            <span>Moderada (2.5-10 mm/h)</span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-color heavy"></span>
+                            <span>Forte (&gt;10 mm/h)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Panel -->
+            <div class="panel">
+                <h3>ℹ️ Informações</h3>
+                <div class="info-content">
+                    <p><strong>Última atualização:</strong></p>
+                    <p id="last-update">Carregando...</p>
+
+                    <p><strong>Fonte de dados:</strong></p>
+                    <ul class="data-sources">
+                        <li>NASA GPM IMERG V07</li>
+                        <li>MERRA-2 Climatology</li>
+                    </ul>
+
+                    <p><strong>Sobre:</strong></p>
+                    <p class="about-text">
+                        ChuvaCerta transforma dados abertos da NASA em previsões
+                        hiperlocais de chuva para auxiliar organizadores de eventos
+                        e produtores rurais.
+                    </p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Map Container -->
+        <main class="map-container">
+            <div id="map"></div>
+
+            <!-- Loading Overlay -->
+            <div id="loading-overlay" class="loading-overlay hidden">
+                <div class="spinner"></div>
+                <p>Carregando dados...</p>
+            </div>
+
+            <!-- Location Info Tooltip -->
+            <div id="location-info" class="location-info hidden">
+                <div class="info-header">
+                    <strong id="location-name">Localização</strong>
+                    <button id="close-info" class="close-btn">&times;</button>
+                </div>
+                <div class="info-body">
+                    <div class="info-row">
+                        <span class="label">Probabilidade:</span>
+                        <span id="pop-value" class="value">--</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Impacto:</span>
+                        <span id="impact-value" class="value">--</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Intensidade:</span>
+                        <span id="intensity-value" class="value">--</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Coordenadas:</span>
+                        <span id="coords-value" class="value">--</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>
+                <strong>ChuvaCerta</strong> - NASA Space Apps 2024 |
+                <a href="https://github.com/YOUR-ORG/chuva-certa" target="_blank">GitHub</a> |
+                <a href="/api/docs" target="_blank">API Docs</a>
+            </p>
+            <p class="credits">
+                Powered by NASA GPM IMERG & MERRA-2 |
+                Built with MapLibre GL JS & FastAPI
+            </p>
+        </div>
+    </footer>
+
+    <!-- Main Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
